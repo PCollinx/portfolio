@@ -1,27 +1,33 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { ToastProvider } from "@/components/ui/ToastProvider";
-import { ThemeProvider } from "@/components/ui/ThemeProvider";
-import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import type { Metadata, Viewport } from "next";
+import { Architects_Daughter, Public_Sans } from "next/font/google";
+import { RoughFilter } from "@/components/paper/Ruled";
+import { SheetTabs } from "@/components/paper/SheetTabs";
+import { ThemeSwitch } from "@/components/paper/ThemeSwitch";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const architects = Architects_Daughter({
+  variable: "--font-architects",
+  weight: "400",
   subsets: ["latin"],
 });
+
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const title = "Collins Paul, mobile and frontend engineer";
+const description =
+  "Collins Paul builds apps for phones and the web with React Native, React and Next.js. Based in Abuja, Nigeria.";
 
 export const metadata: Metadata = {
-  title: "Collins - Frontend Developer Portfolio",
-  description:
-    "Frontend Developer specializing in React, Next.js, and modern web technologies. Building exceptional user experiences with cutting-edge tools.",
-  keywords:
-    "frontend developer, react, nextjs, typescript, portfolio, web development",
-  authors: [{ name: "Collins" }],
+  metadataBase: new URL(
+    productionHost ? `https://${productionHost}` : "http://localhost:3000"
+  ),
+  title: { default: title, template: "%s | Collins Paul" },
+  description,
+  authors: [{ name: "Collins Paul" }],
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -30,64 +36,51 @@ export const metadata: Metadata = {
     apple: [{ url: "/icon-192.svg", sizes: "192x192", type: "image/svg+xml" }],
   },
   manifest: "/manifest.json",
-  openGraph: {
-    title: "Collins - Frontend Developer Portfolio",
-    description:
-      "Frontend Developer specializing in React, Next.js, and modern web technologies.",
-    type: "website",
-    images: [
-      {
-        url: "/icon-192.svg",
-        width: 192,
-        height: 192,
-        alt: "Collins - Frontend Developer",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary",
-    title: "Collins - Frontend Developer Portfolio",
-    description:
-      "Frontend Developer specializing in React, Next.js, and modern web technologies.",
-    images: ["/icon-192.svg"],
-  },
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary", title, description },
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#d9d9d9" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
+};
+
+// Runs before paint so the saved paper colour never flashes.
+const themeScript = `try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.toggle("dark",t==="dark")}catch(e){}`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${publicSans.variable} ${architects.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const savedTheme = localStorage.getItem('theme');
-                const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                const theme = savedTheme || systemTheme;
-                document.documentElement.classList.remove('light', 'dark');
-                document.documentElement.classList.add(theme);
-              } catch (e) {}
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 w-full`}
-      >
-        <ThemeProvider>
-          <ToastProvider>
+      <body>
+        <RoughFilter />
+        <div className="mx-auto max-w-[1280px] px-2 pt-3.5 pb-14 sm:px-8 sm:pt-9 lg:px-14">
+          <header className="relative z-10 flex flex-wrap-reverse items-end justify-between gap-x-6 gap-y-2 px-2 sm:px-9">
+            <SheetTabs />
+            <ThemeSwitch />
+          </header>
+          <main className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-1.5 -bottom-2 -rotate-[0.8deg] bg-under shadow-[0_5px_14px_rgba(0,0,0,0.2)]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-1 -bottom-1 rotate-[0.5deg] bg-under shadow-[0_3px_10px_rgba(0,0,0,0.16)]"
+            />
             {children}
-            <MobileBottomNav />
-          </ToastProvider>
-        </ThemeProvider>
+          </main>
+        </div>
       </body>
     </html>
   );

@@ -1,231 +1,171 @@
 @import "tailwindcss";
 
-/* Simple theme system - same logic everywhere */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* White paper and black ink; .dark swaps to black paper and white ink. */
 :root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #d7d7d7;
-  --text-primary: #273f4f;
-  --text-secondary: #447d9b;
-  --accent-primary: #fe7743;
-  --border-primary: #d7d7d7;
+  color-scheme: light;
+  --desk: #d9d9d9;
+  --paper: #ffffff;
+  --under: #f2f2f2;
+  --tab: #ededed;
+  --grid: #e6e6e6;
+  --ink: #161616;
+  --picked: #ebebeb;
+  --well: #fafafa;
+  --rule: #b5b5b5;
 }
 
 .dark {
-  --bg-primary: #273f4f;
-  --bg-secondary: #447d9b;
-  --text-primary: #d7d7d7;
-  --text-secondary: #ffffff;
-  --accent-primary: #fe7743;
-  --border-primary: #447d9b;
+  color-scheme: dark;
+  --desk: #000000;
+  --paper: #1b1b1b;
+  --under: #121212;
+  --tab: #363636;
+  --grid: #2a2a2a;
+  --ink: #f4f4f4;
+  --picked: #333333;
+  --well: #242424;
+  --rule: #5c5c5c;
 }
 
-/* Apply theme consistently everywhere */
-html {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
+@theme inline {
+  --color-desk: var(--desk);
+  --color-paper: var(--paper);
+  --color-under: var(--under);
+  --color-tab: var(--tab);
+  --color-ink: var(--ink);
+  --color-picked: var(--picked);
+  --color-well: var(--well);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-public-sans), Arial, sans-serif;
+  --font-pen: var(--font-architects), cursive;
 }
 
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  position: relative;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-}
-
-/* Fix for mobile viewport issues */
-html,
-body {
-  box-sizing: border-box;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-/* All text follows theme - exclude gradient text */
-.text-gray-700:not(.text-transparent),
-.text-gray-900:not(.text-transparent),
-.text-gray-300:not(.text-transparent) {
-  color: var(--text-primary) !important;
-}
-
-.text-gray-600:not(.text-transparent),
-.text-gray-500:not(.text-transparent),
-.text-gray-400:not(.text-transparent) {
-  color: var(--text-secondary) !important;
-}
-
-/* Navigation - comprehensive fix for all elements */
-nav,
-nav *,
-nav a,
-nav button,
-nav span,
-nav div {
-  color: var(--text-primary) !important;
-}
-
-/* All backgrounds follow theme - exclude gradients */
-.bg-white:not([class*="bg-gradient"]),
-.bg-gray-50:not([class*="bg-gradient"]),
-.bg-gray-100:not([class*="bg-gradient"]) {
-  background-color: var(--bg-primary) !important;
-}
-
-.bg-gray-800:not([class*="bg-gradient"]),
-.bg-gray-900:not([class*="bg-gradient"]) {
-  background-color: var(--bg-secondary) !important;
-}
-
-/* Navigation backgrounds with transparency */
-[class*="bg-white/"],
-[class*="bg-gray-900/"] {
-  background-color: var(--bg-primary) !important;
-  opacity: 0.9;
-}
-
-/* Button text - blue buttons stay white, outline buttons follow theme */
-.bg-blue-600,
-.bg-blue-700 {
-  color: white !important;
-}
-
-/* Button gradients stay white, but exclude text gradients */
-button.bg-gradient-to-r,
-a.bg-gradient-to-r {
-  color: white !important;
-}
-
-/* Accent color hovers */
-.hover\:text-blue-600:hover,
-.hover\:text-blue-400:hover {
-  color: var(--accent-primary) !important;
-}
-
-.bg-blue-600 *,
-.bg-blue-700 * {
-  color: white !important;
-}
-
-/* Button gradients children stay white, but exclude text gradients */
-button.bg-gradient-to-r *,
-a.bg-gradient-to-r * {
-  color: white !important;
-}
-
-/* Border buttons follow theme */
-.border-gray-300,
-.border-gray-600 {
-  color: var(--text-primary) !important;
-  border-color: var(--border-primary) !important;
-}
-
-/* Mobile bottom navigation */
-.fixed[class*="bottom-"] button {
-  color: var(--text-secondary) !important;
-}
-
-.fixed[class*="bottom-"] .text-blue-600 {
-  color: #3b82f6 !important;
-}
-
-/* Mobile menu icon - ensure visibility */
-nav button span.bg-gray-900 {
-  background-color: #111827 !important;
-}
-
-.dark nav button span.bg-gray-900 {
-  background-color: #d1d5db !important;
-}
-
-/* Form inputs */
-input,
-textarea,
-select {
-  background-color: var(--bg-primary) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--border-primary) !important;
-}
-
-/* Consistent section width */
-section {
-  width: 100%;
-  max-width: 100vw;
-  margin: 0 auto;
-  overflow-x: hidden;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Tailwind container fix */
-@media (min-width: 640px) {
-  .container {
-    max-width: 640px;
-  }
-}
-@media (min-width: 768px) {
-  .container {
-    max-width: 768px;
-  }
-}
-@media (min-width: 1024px) {
-  .container {
-    max-width: 1024px;
-  }
-}
-@media (min-width: 1280px) {
-  .container {
-    max-width: 1200px;
-  }
-}
-
-/* Container adjustments for small screens */
-@media (max-width: 640px) {
-  .container {
-    width: 100%;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    max-width: 100%;
-  }
-
-  section {
-    width: 100%;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-    max-width: 100vw;
-  }
-}
-
-/* Fix for specific small screen sizes */
-@media (max-width: 380px) {
-  html,
+@layer base {
   body {
-    width: 100%;
-    min-width: 320px;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 24px;
+    overflow-x: clip;
   }
 
-  .container {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  ::placeholder {
+    color: var(--ink);
+    opacity: 0.72;
   }
 }
 
-/* Fix for iOS devices with home indicator */
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-  .fixed[class*="bottom-"] {
-    padding-bottom: env(safe-area-inset-bottom);
-    bottom: calc(env(safe-area-inset-bottom) + 0.5rem) !important;
+@layer components {
+  .grid-paper {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .sheet {
+    animation: lay 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .title {
+    font-family: var(--font-pen);
+    font-size: clamp(32px, 4.4vw, 54px);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Hand-ruled outline. The parent must be positioned. */
+  .ruled {
+    position: absolute;
+    inset: 0;
+    border: 1.6px solid currentColor;
+    filter: url(#rough);
+    pointer-events: none;
+  }
+
+  .hatched {
+    position: absolute;
+    top: 5px;
+    height: 17px;
+    border: 1.8px solid var(--ink);
+    background: repeating-linear-gradient(
+      115deg,
+      transparent 0 5px,
+      var(--ink) 5px 6.4px
+    );
+    filter: url(#rough);
+  }
+
+  .plane {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .plane:hover {
+    transform: translate(8px, -8px) rotate(-2deg);
+  }
+
+  .plane-thrown {
+    animation: fly 0.75s cubic-bezier(0.5, 0, 0.9, 0.4) forwards;
+  }
+
+  .corner svg {
+    transform-origin: 100% 100%;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .corner:hover svg {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes lay {
+  from {
+    transform: translate(32px, 20px) rotate(1.8deg);
+  }
+}
+
+@keyframes fly {
+  to {
+    transform: translate(70vw, -60vh) rotate(-14deg) scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
